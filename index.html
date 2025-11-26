@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reusable Pricing Card</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .pricing-card {
+    width: 300px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Corrected box-shadow */
+    border-radius: 8px;
+    padding: 20px;
+    text-align: left;
+    transition: transform 0.3s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+  }
+
+  .price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2ecc71; /* Brighter green */
+    margin: 15px 0;
+  }
+
+  .price span {
+    font-size: 16px;
+    font-weight: normal;
+    color: #777;
+  }
+
+  .features {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+  }
+
+  .features li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+    color: #555;
+  }
+
+  .features li::before {
+    content: "✅";
+    margin-right: 10px;
+  }
+
+  .btn {
+    background: #3498db; /* Professional blue */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    display: block; /* Fix: ensures full-width button */
+    width: 100%; /* Fix: ensures full-width button */
+    transition: background 0.2s;
+  }
+
+  .btn:hover {
+    background: #2980b9;
+  }
+</style>
+</head>
+<body>
+
+<div id="pricing-container">
+  </div>
+
+<script>
+  /**
+   * Creates an HTML string for a reusable pricing card component.
+   * @param {string} title - The plan title (e.g., "Basic Plan").
+   * @param {string} price - The price string (e.g., "$9.99 /month").
+   * @param {string[]} features - An array of feature strings.
+   * @returns {string} The HTML string for the card.
+   */
+  function createPricingCard(title, price, features) {
+    const featuresList = features.map(feature => 
+      `<li>${feature}</li>`
+    ).join('');
+
+    return `
+      <div class="pricing-card">
+        <h2 class="title">${title}</h2>
+        <p class="price">${price}</p>
+        <ul class="features">
+          ${featuresList}
+        </ul>
+        <button class="btn">Start Trial</button>
+      </div>
+    `;
+  }
+
+  // --- Example Usage ---
+  const basicCard = createPricingCard(
+    "Basic Plan", 
+    "$9.99 /month", 
+    ["1 GB Storage", "Basic Support", "All Core Features"]
+  );
+
+  const proCard = createPricingCard(
+    "Pro Plan", 
+    "$29.99 /month", 
+    ["5 GB Storage", "Priority Support", "Advanced Reporting", "Custom Branding"]
+  );
+
+  // Render the cards to the page
+  document.getElementById('pricing-container').innerHTML = basicCard + proCard;
+
+</script>
+
+</body>
+</html>
